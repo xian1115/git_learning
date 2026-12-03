@@ -28,7 +28,6 @@ extern volatile  RC_ctrl_t rc_data;
 
 void RemoteControlInit(void);
 
-/* 链路状态查询: 断线判定用, 替代直接读全局变量 */
 uint8_t  RC_IsOnline(void);
 uint32_t RC_GetLastRxTick(void);
 

@@ -3,12 +3,10 @@
 #include "memory.h"
 #include "stdlib.h"
 
-/* 以下仅在 dji_motor.c 内部使用 */
 static CANInstance motor[4];
 static CANInstance can_bus;
 static float current_filter = 0.9f;
 
-/* 对外共享的电机反馈数据(CAN中断里写, 控制中断里读, 必须 volatile) */
 volatile DJI_Motor_Measure_s motor_measure[4];
 
 void MotorInit(void)
@@ -31,7 +29,7 @@ void MotorInit(void)
   motor[i].rx_id = 0x201 + i;                      // 接收id (反馈报文)
   }
 
-  /* 2. 配置这个电机的过滤器 —— 必须在 HAL_CAN_Start() 之前写入硬件 */
+  /* 2. 配置这个电机的过滤器
 CAN_FilterTypeDef can_filter_conf;
 static uint8_t can1_filter_idx = 0; // 给CAN1分配过滤器用
 

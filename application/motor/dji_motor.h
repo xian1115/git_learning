@@ -34,7 +34,6 @@ typedef struct
   int32_t total_round;           // 总圈数,注意方向
 } DJI_Motor_Measure_s;
 
-/* motor[] 与 can_bus 已改为 dji_motor.c 内部 static, 不再对外暴露 */
 extern volatile  DJI_Motor_Measure_s motor_measure[4];
 
 void MotorInit(void);

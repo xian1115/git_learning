@@ -1,10 +1,9 @@
 #include "remote_control.h"
 #include "usart.h"
 
-/* 对外共享的遥控器数据(订阅者: main.c / motor_control.c) */
 volatile RC_ctrl_t rc_data;      
 
-/* 以下仅在 remote_control.c 内部使用, 不对外暴露 */
+
 static uint8_t buf[25];
 static int16_t CH[16];
 static uint8_t start_byte;
@@ -14,7 +13,6 @@ static volatile uint32_t last_rx_time = 0;
 
 static volatile uint8_t  rc_online = 0;     
 
-/* 链路状态用接口函数对外提供, 不再暴露变量本身 */
 uint8_t RC_IsOnline(void)
 {
     return rc_online;
